@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Asjid | Portfolio</title>
+    <!-- Import av en ren, moderne font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --text-main: #f1f5f9; /* Lys tekst for mørk bakgrunn */
+            --text-muted: #94a3b8; /* Dempet lys tekst */
+            --bg-base: #0f172a; /* Mørk blå-sort bakgrunn (Slate 900) */
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(30, 41, 59, 0.7); /* Mørk glass-effekt */
+            --content-width: 1100px; /* Felles bredde for sentrering */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg-base);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        /* --- PARALLAX BACKGROUND BLOBS --- */
+        .parallax-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.3; /* Redusert opacity for å ikke bli for dominerende på mørk bakgrunn */
+            /* Økt til 40s for å gjøre bevegelsen mye tregere og roligere */
+            animation: blob-float 40s infinite alternate; 
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(16, 185, 129, 0.3);
+        }
+
+        .blob-2 {
+            bottom: 10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(5, 150, 105, 0.15);
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 40%;
+            width: 400px;
+            height: 400px;
+            background: rgba(16, 185, 129, 0.2); /* Endret farge for bedre match */
+            animation-delay: -2s;
+        }
+
+        @keyframes blob-float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, 40px) scale(1.1); }
+        }
+
+        /* Bakgrunns-canvas (partikler) */
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 1.0; /* Økt fra 0.4 til 1.0 for bedre synlighet, styrer heller alpha i JS */
+            pointer-events: none;
+        }
+
+        /* --- HEADER STYLES --- */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px; /* Litt høyere for å gi plass til ny logo */
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.85); /* Mørkere header bakgrunn */
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center; /* Sentrerer innholdet */
+            transition: height 0.3s ease;
+        }
+
+        /* NY KLASSE FOR Å SENTRERE HEADER-INNHOLD */
+        .header-inner {
+            width: 100%;
+            max-width: var(--content-width); /* Holder innholdet samlet */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px; /* Litt luft på sidene på mobil */
+            height: 100%;
+        }
+
+        /* --- NY LOGO STIL --- */
+        .logo-container {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1002;
+            group: hover;
+        }
+
+        .logo-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.2));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shine effekt på logo-ikon */
+        .logo-icon-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(45deg);
+            transition: transform 0.5s;
+            opacity: 0;
+        }
+
+        .logo-container:hover .logo-icon-wrapper::after {
+            opacity: 1;
+            transform: rotate(45deg) translate(10%, 10%);
+        }
+
+        .logo-container:hover .logo-icon-wrapper {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.3));
+        }
+
+        .logo-svg {
+            width: 28px;
+            height: 28px;
+            color: var(--primary);
+            transition: color 0.3s ease;
+        }
+
+        .logo-container:hover .logo-svg {
+            color: #34d399; /* Lysere grønn ved hover */
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.1;
+        }
+
+        .logo-title-small {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .logo-title-main {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #f1f5f9, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .logo-container:hover .logo-title-main {
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Kontakt-knapp i menyen */
+        .nav-btn-header {
+            padding: 10px 24px !important;
+            background: var(--primary);
+            color: white !important;
+            border-radius: 50px;
+            transition: background 0.3s ease, box-shadow 0.3s ease !important;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            -webkit-mask-image: -webkit-radial-gradient(white, black);
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1); 
+            /* FIX: Tvinger nettleseren til å respektere kantene ved clipping */
+            transform: translateZ(0);
+        }
+
+        .nav-btn-header span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-btn-header::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        /* Button Shimmer - FJERNET */
+        
+        .nav-btn-header:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px) translateZ(0); /* Løft + bevar fix */
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        /* --- HAMBURGER MENU STYLES --- */
+        .hamburger {
+            display: none; /* Skjult på desktop */
+            cursor: pointer;
+            z-index: 1002;
+        }
+        
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-main);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* Hamburger animasjon når aktiv */
+        .hamburger.active div:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .hamburger.active div:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active div:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* --- HERO SECTION STYLES (Justert for mindre tomrom) --- */
+        .hero-section {
+            position: relative;
+            min-height: auto; /* Endret fra 100vh */
+            padding-top: 150px; /* Plass til header + litt luft */
+            padding-bottom: 100px;
+            width: 100%;
+            max-width: var(--content-width); 
+            margin: 0 auto; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Endret fra center for å justere tekst til venstre */
+            gap: 60px; /* Redusert gap litt */
+            padding-left: 20px; 
+            padding-right: 20px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+
+        .hero-content {
+            flex: 1; 
+            max-width: 550px; 
+            z-index: 10;
+        }
+
+        .hero-image-container {
+            flex: 0 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Enkel stilig bilde-stil */
+        .hero-image {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%; /* Rundt bilde */
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 
+                0 20px 50px rgba(16, 185, 129, 0.3),
+                0 0 0 10px rgba(16, 185, 129, 0.05); /* Ytre ring */
+            background-color: #e2e8f0;
+            animation: heroFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* HERO TEKST */
+        h1 {
+            font-size: 4.5rem; 
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            background: linear-gradient(120deg, #022c22, #059669, #10b981);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 5s ease infinite;
+        }
+        
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle-wrapper {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dynamic-role {
+            color: var(--primary-dark);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: var(--primary);
+            margin-left: 2px;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            border-radius: 2px;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- PREMIUM BUTTON STYLE --- */
+        .btn {
+            margin-top: 40px;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 50px;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.6);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        /* Shine effect */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+            z-index: 1;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.8);
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        .content-container {
+            position: relative;
+            z-index: 2;
+            max-width: var(--content-width); /* Bruker variabel for konsistens */
+            margin: 0 auto;
+            padding: 100px 20px;
+            padding-top: 40px;
+        }
+
+        .section {
+            margin-bottom: 150px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            scroll-margin-top: 100px;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: block;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        .section-heading {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            line-height: 1.2;
+            color: #f8fafc; /* Hvitere overskrift */
+            position: relative;
+        }
+        
+        .section-heading::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin-top: 15px;
+            border-radius: 2px;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        /* --- 3D TILT GLASS CARDS --- */
+        .card {
+            background: rgba(30, 41, 59, 0.4); /* Mørkere kort */
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 35px;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: transform 0.1s; /* JS styrer dette */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Inner shadow for depth */
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.05);
+            pointer-events: none;
+        }
+
+        .card:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(30, 41, 59, 0.9) 100%);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: #ffffff; /* Endret til ren hvit */
+            font-weight: 700;
+            margin-bottom: 0.5em;
+            transform: translateZ(20px); /* 3D pop */
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Lagt til skygge for kontrast */
+        }
+        
+        .card-sm h3 { font-size: 1.1rem; }
+
+        .card .year {
+            font-size: 0.8rem;
+            color: #10b981; /* Lysere grønn tekst */
+            margin-bottom: 15px;
+            display: inline-block;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(16, 185, 129, 0.1); /* Mørkere bakgrunn på badge */
+            padding: 5px 12px;
+            border-radius: 12px;
+            transform: translateZ(10px);
+        }
+
+        .card p, .card ul {
+            font-size: 1rem; /* Økt litt for lesbarhet */
+            color: #ffffff; /* Endret fra grå til ren hvit for maksimal kontrast */
+            font-weight: 400; /* Litt tykkere fontvekt om nødvendig, men 400 er standard */
+            line-height: 1.6;
+            margin-bottom: 10px;
+            transform: translateZ(15px); /* 3D pop */
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8); /* Kraftig tekstskygge for å løfte teksten fra bakgrunnen */
+        }
+        
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+        
+        .card ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .card ul li::before {
+            content: "✓";
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 900;
+        }
+        
+        /* MBA Progress Styles */
+        .mba-progress-container {
+            margin-bottom: 40px;
+            background: rgba(30, 41, 59, 0.4);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            width: 55%; /* Oppdatert til ca 50/90 poeng */
+            position: relative;
+            border-radius: 10px;
+            transition: width 1s ease-out;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.2) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            animation: moveStripes 2s linear infinite;
+        }
+
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 20px; }
+        }
+
+        .stp-badge {
+            background: var(--primary-dark);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .status-done { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+        .status-progress { background: rgba(251, 191, 36, 0.2); color: #fbbf24; border: 1px solid #d97706; }
+        .status-planned { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px dashed #94a3b8; }
+
+        /* ØKT KONTRAST FOR SPRÅK-NIVÅER */
+        .lang-level {
+            font-size: 0.95rem; /* Økt skriftstørrelse litt */
+            color: #ffffff; /* Helt hvit tekst */
+            font-weight: 600; /* Tykkere skrift */
+            transform: translateZ(10px);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.9); /* Kraftig skygge for lesbarhet */
+            background: rgba(0, 0, 0, 0.2); /* Svak mørk bakgrunn bak teksten for ekstra kontrast */
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin-top: 4px;
+            display: inline-block;
+            width: 100%; /* Fyller bredden for ryddighet */
+            box-sizing: border-box;
+        }
+
+        .highlight-text {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+            max-width: 800px;
+            font-weight: 400;
+        }
+
+        /* --- INFINITE MARQUEE (KARUSELL) --- */
+        .marquee-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            margin-bottom: 30px;
+        }
+
+        .marquee-content {
+            display: flex;
+            gap: 15px;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        
+        .marquee-content.reverse {
+            animation-direction: reverse;
+        }
+
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            to { transform: translateX(-50%); }
+        }
+
+        .tag-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: #f1f5f9;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            cursor: pointer; /* Gjør dem klikkbare */
+        }
+
+        .tag-card:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .tag-card:active {
+            transform: scale(0.95);
+        }
+        
+        .tag-card.future {
+            border-style: dashed;
+            background: rgba(16, 185, 129, 0.1);
+            color: #6ee7b7;
+        }
+
+        /* --- NEW TRAVEL BADGE STYLES --- */
+        .country-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .country-badge:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .ai-insight-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Shimmer on AI Button */
+        .ai-insight-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: btnShine 3s infinite;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+        
+        @keyframes btnShine {
+            0%, 80% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .ai-insight-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px -5px rgba(16, 185, 129, 0.6);
+        }
+
+        .insight-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            color: #064e3b;
+            font-style: italic;
+            display: none; 
+            font-size: 1rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Ny stil for reisetips boks */
+        .travel-tip-box, .fag-insight-box { /* Legger til fag-insight-box her for samme stil */
+            max-width: 600px;
+            margin: 30px auto 0 auto;
+            text-align: center;
+            background: #fff;
+            color: #1e293b; /* VIKTIG: Setter mørk tekstfarge her for synlighet på hvit bakgrunn */
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: none;
+            border: 2px solid var(--primary-light);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* OPPGRADERT STIL FOR TYDELIGERE INSTRUKSJON */
+        .tip-instruction {
+            text-align: center;
+            color: #ffffff;
+            background: rgba(16, 185, 129, 0.2); /* Halvveis gjennomsiktig grønn */
+            border: 1px solid var(--primary);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 30px auto;
+            width: fit-content;
+            display: block;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); transform: scale(1); }
+            50% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.7); transform: scale(1.05); }
+            100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- CHAT WIDGET STYLES (Dark Mode) --- */
+        .chat-widget-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1001;
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+
+        .chat-widget-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.6);
+        }
+
+        .chat-icon {
+            font-size: 30px;
+            color: white;
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: rgba(15, 23, 42, 0.95); /* Dark background */
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .chat-window.open {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, var(--primary-dark), #0f172a);
+            padding: 20px;
+            color: white;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .chat-close {
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        
+        .chat-close:hover { background: rgba(255,255,255,0.3); }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 0.95rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.5;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            color: #e2e8f0;
+        }
+
+        .message.bot {
+            background: #334155; /* Dark grey for bot */
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .message.user {
+            background: var(--primary); /* Green for user */
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            background: #1e293b;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+
+        .chat-send {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        
+        .chat-send:hover { transform: scale(1.1); }
+
+
+        /* Responsivitet */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .hero-section { 
+                flex-direction: column-reverse; 
+                padding: 120px 20px 60px 20px; /* Justert padding for mobil */
+                justify-content: center; 
+                text-align: center; 
+                min-height: auto;
+                gap: 30px;
+            }
+            .hero-content { max-width: 100%; }
+            /* Juster container på mobil */
+            .hero-image-container { 
+                margin-top: 0;
+            }
+            .hero-image {
+                width: 250px;
+                height: 250px;
+            }
+
+            .subtitle-wrapper { justify-content: center; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .content-container { padding: 50px 20px; }
+            
+            /* -- MOBILMENY STILER -- */
+            .hamburger {
+                display: block; /* Vis hamburger på mobil */
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%; /* Skjul menyen utenfor skjermen */
+                width: 75%;
+                height: 100vh;
+                background: rgba(15, 23, 42, 0.98); /* Mørk, nesten ugjennomsiktig bakgrunn */
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.3s ease-in-out;
+                z-index: 1001; /* Under hamburger (1002) men over innhold */
+                backdrop-filter: blur(10px);
+                box-shadow: -5px 0 25px rgba(0,0,0,0.7);
+                padding-top: 60px; /* Plass til toppen */
+            }
+
+            .nav-links.active {
+                right: 0; /* Vis menyen */
+            }
+
+            /* Litt større linker på mobil */
+            .nav-links li {
+                margin: 20px 0;
+                opacity: 0; /* Start usynlig for animasjon */
+                transform: translateX(20px);
+            }
+
+            /* Animasjon for linkene når menyen åpnes */
+            .nav-links.active li {
+                animation: slideIn 0.5s forwards;
+            }
+
+            /* Forsinkelse for hver link for en fin effekt */
+            .nav-links.active li:nth-child(1) { animation-delay: 0.1s; }
+            .nav-links.active li:nth-child(2) { animation-delay: 0.2s; }
+            .nav-links.active li:nth-child(3) { animation-delay: 0.3s; }
+            .nav-links.active li:nth-child(4) { animation-delay: 0.4s; }
+            .nav-links.active li:nth-child(5) { animation-delay: 0.5s; }
+            .nav-links.active li:nth-child(6) { animation-delay: 0.6s; }
+
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateX(20px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+
+            .main-header { justify-content: center; }
+            .header-inner { justify-content: space-between; }
+            .logo { font-size: 1.4rem; }
+            .chat-window { width: 90%; right: 5%; bottom: 100px; height: 70vh;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Parallax blobs -->
+    <div class="parallax-blob blob-1"></div>
+    <div class="parallax-blob blob-2"></div>
+    <div class="parallax-blob blob-3"></div>
+
+    <div class="overlay"></div>
+    <canvas id="canvas"></canvas>
+
+    <!-- HEADER (Oppdatert med hamburger) -->
+    <header class="main-header">
+        <div class="header-inner">
+            <!-- NY LOGO START -->
+            <a href="#" class="logo-container">
+                <div class="logo-icon-wrapper">
+                    <!-- SVG: Hexagon with Pulse/Heartbeat -->
+                    <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Hexagon -->
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <!-- Pulse Line -->
+                        <polyline points="7.5 12 10 12 11.5 15 13 9 14.5 12 17 12"></polyline>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title-small">DR. MED</span>
+                    <span class="logo-title-main">Nadeem Asjid</span>
+                </div>
+            </a>
+            <!-- NY LOGO SLUTT -->
+            
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#om-meg" onclick="toggleMobileMenu()">Om meg</a></li>
+                    <li><a href="#erfaring" onclick="toggleMobileMenu()">Erfaring</a></li>
+                    <li><a href="#utdanning" onclick="toggleMobileMenu()">Utdanning</a></li>
+                    <li><a href="#fagomrader" onclick="toggleMobileMenu()">Fagfelt</a></li>
+                    <li><a href="#reiser-oversikt" onclick="toggleMobileMenu()">Reiser</a></li>
+                    <li><a href="#sprak" onclick="toggleMobileMenu()">Språk</a></li>
+                    <li><a href="#kontakt" class="nav-btn-header" onclick="toggleMobileMenu()"><span>Kontakt</span></a></li>
+                </ul>
+            </nav>
+
+            <!-- HAMBURGER ICON -->
+            <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION MED STATISK BILDE (Karusell fjernet) -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Former fremtidens<br>helsevesen.</h1>
+            <div class="subtitle-wrapper">
+                <span style="display:none;">Jeg er</span>
+                <span>Jeg er</span>
+                <div>
+                    <span class="dynamic-role" id="role-text">Gründer.</span><span class="cursor"></span>
+                </div>
+            </div>
+            <a href="#om-meg" class="btn">Utforsk Min Reise</a>
+        </div>
+        
+        <div class="hero-image-container">
+             <img src="profilbilde.jpg" 
+                 alt="Dr. Nadeem Asjid" 
+                 class="hero-image"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'width:350px;height:350px;border-radius:50%;background:#334155;display:flex;align-items:center;justify-content:center;color:white;text-align:center;border:5px solid rgba(255,255,255,0.2);\'>Bilde mangler:<br>profilbilde.jpg</div>'">
+        </div>
+    </div>
+
+    <!-- SCROLLING CONTENT -->
+    <div class="content-container">
+        
+        <!-- OM MEG -->
+        <div id="om-meg" class="section">
+            <span class="section-title">Min Historie</span>
+            <h2 class="section-heading">Fra en landsby i Pakistan til<br>teknologisk innovasjon i Norge.</h2>
+            <p class="highlight-text">
+                Min reise fra røttene i Pakistan til toppsjiktet av norsk helseinnovasjon er definert av en ustoppelig vilje til å bryte barrierer. Da jeg ankom Norge som 11-åring, medbrakte jeg et perspektiv som har blitt min fremste styrke: Evnen til å se muligheter der andre ser begrensninger. I dag kombinerer jeg rollen som spesialist i allmennmedisin med tung strategisk ledelse, og posisjonerer meg i frontlinjen av den teknologiske revolusjonen.
+            </p>
+            <p class="highlight-text" style="margin-top: 20px;">
+                Gjennom etableringen og ledelsen av markedsledende helsevirksomheter har jeg demonstrert at medisinsk integritet og forretningsmessig suksess forsterker hverandre. Min pågående Executive MBA ved Handelshøyskolen BI er et strategisk trekk for å mestre samspillet mellom ledelse, avansert AI-teknologi og klinisk praksis. Jeg bygger ikke bare klinikker; jeg designer fremtidens helseøkosystemer.
+            </p>
+            <p class="highlight-text" style="margin-top: 20px;">
+                Med en global horisont som spenner over 35 land og en dyp forankring i både medisinske og teknologiske fagmiljøer, er min misjon klar: Å lede an i transformasjonen av helsevesenet. Jeg opererer der tunge medisinske beslutninger møter banebrytende kunstig intelligens, med mål om å skape varige verdier.
+            </p>
+        </div>
+
+        <!-- MEDISINSK KARRIERE -->
+        <div id="erfaring" class="section">
+            <span class="section-title">Erfaring & Ekspertise</span>
+            <h2 class="section-heading">En bred klinisk og administrativ reise.</h2>
+            <div class="grid-2">
+                <!-- Nåværende & Ledelse -->
+                <div class="card js-tilt">
+                    <span class="year">2016 - Nå</span>
+                    <h3>Ledelse & Allmennpraksis</h3>
+                    <p><strong>MediCo Legesenter (Ski):</strong> Daglig leder, eier (50%) og fastlege for 1500 pasienter. Bygget opp klinikken til Nordre Follos største med tverrfaglig profil.</p>
+                    <p><strong>Strategisk Ledelse (2024):</strong> Ledet en vellykket fusjon av MediCo Legesenter og Løkkegården Legekontor.</p>
+                    <p><strong>Legevakt:</strong> Allmennlege ved Nordre Follo Legevakt (siden 2016) og Indre Østfold Legevakt (siden 2014, >200 vakter).</p>
+                </div>
+
+                <!-- Spesialist & Akademia -->
+                <div class="card js-tilt">
+                    <span class="year">Spesialisering & Undervisning</span>
+                    <h3>Akademia & Fag</h3>
+                    <ul>
+                        <li><strong>Spesialist i allmennmedisin:</strong> Ferdigstilt oktober 2018.</li>
+                        <li><strong>ALIS-veileder:</strong> Veileder for leger under spesialisering i allmennmedisin (nåværende).</li>
+                        <li><strong>Lektor (UiO):</strong> Underviste medisinstudenter og fungerte som praksislærer/veileder (2017-2022).</li>
+                        <li><strong>Cand.med.:</strong> Uteksaminert fra Københavns Universitet (2011).</li>
+                    </ul>
+                </div>
+
+                <!-- Sykehus & Spesialisthelsetjeneste -->
+                <div class="card js-tilt">
+                    <span class="year">2010 - 2018</span>
+                    <h3>Sykehus & Spesialisthelsetjeneste</h3>
+                    <ul>
+                        <li><strong>DPS Nedre Romerike:</strong> Lege i spesialisering, Akutteamet (2018).</li>
+                        <li><strong>Sørlandet Sykehus:</strong> Sykehustjeneste, Medisinsk avd. (2013-2014).</li>
+                        <li><strong>Ullevål Universitetssykehus:</strong> Turnuslege, Kirurgisk/Medisinsk avd. (2011-2012).</li>
+                        <li><strong>Ahus/Aker:</strong> Vikar ved Akuttpsykiatrisk avdeling (2010-2011).</li>
+                    </ul>
+                </div>
+
+                <!-- Allmennmedisin Bredde -->
+                <div class="card js-tilt">
+                    <span class="year">2012 - 2016</span>
+                    <h3>Bredde i Allmennmedisin</h3>
+                    <ul>
+                        <li><strong>Centrum Fastlegegruppe (Oslo):</strong> Fastlegevikar i 100% stilling (2015-2016).</li>
+                        <li><strong>Smartlipoklinikken:</strong> Administrativt ansvar og kosmetisk kirurgi (2014-2015).</li>
+                        <li><strong>Villaveien Legesenter (Spydeberg):</strong> 14 mnd vikariat, 1350 pasienter (2014-2015).</li>
+                        <li><strong>Arendal:</strong> Legevaktslege (>250 vakter) og distriktsturnus (2012-2016).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- UTDANNING & MBA -->
+        <div id="utdanning" class="section">
+            <span class="section-title">Livslang Læring</span>
+            <h2 class="section-heading">Veien mot Executive MBA</h2>
+            
+            <p class="highlight-text" style="margin-bottom: 30px;">
+                En Executive Master of Management ved Handelshøyskolen BI består av 90 studiepoeng. Jeg bygger min grad strategisk ved å kombinere helseledelse med banebrytende AI-teknologi for å møte fremtidens utfordringer.
+            </p>
+
+            <!-- Progress Tracker -->
+            <div class="mba-progress-container js-tilt">
+                <div class="progress-header">
+                    <span>Fremdrift mot Mastergrad</span>
+                    <span>~50 / 90 Studiepoeng</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <!-- Modul 1: Helseledelse -->
+                <div class="card js-tilt">
+                    <span class="status-badge status-done">✓ Fullført</span>
+                    <h3>Helseledelse</h3>
+                    <p><strong>30 Studiepoeng</strong> <span class="stp-badge">Master</span></p>
+                    <p style="font-size: 0.95rem; color: #cbd5e1;">
+                        Fokus på ledelse i komplekse helseorganisasjoner, kvalitetsforbedring, pasientsikkerhet og innovasjon i tjenestene.
+                    </p>
+                    <ul>
+                        <li>Organisering og digitalisering</li>
+                        <li>Helseøkonomi og styring</li>
+                        <li>Ledelse av endringsprosesser</li>
+                    </ul>
+                </div>
+
+                <!-- Modul: Lederkurs for allmennleger -->
+                <div class="card js-tilt">
+                    <span class="status-badge status-done">✓ Fullført (2022)</span>
+                    <h3>Lederkurs for allmennleger</h3>
+                    <p><strong>5 Studiepoeng</strong> <span class="stp-badge">Master</span></p>
+                    <p style="font-size: 0.95rem; color: #cbd5e1;">
+                        Spesialisert lederutdanning rettet mot drift av legekontor, personalledelse og rollen som fastlege i et større helseperspektiv.
+                    </p>
+                    <ul>
+                        <li>Effektiv kontordrift</li>
+                        <li>Personalledelse</li>
+                        <li>Strategisk praksisutvikling</li>
+                    </ul>
+                </div>
+
+                <!-- Modul 2: GenAI -->
+                <div class="card js-tilt">
+                    <span class="status-badge status-progress">⟳ Pågående</span>
+                    <h3>Generativ AI for Business</h3>
+                    <p><strong>15 Studiepoeng</strong> <span class="stp-badge">Master</span></p>
+                    <p style="font-size: 0.95rem; color: #cbd5e1;">
+                        Strategisk anvendelse av generativ kunstig intelligens for å effektivisere prosesser, drive innovasjon og transformere forretningsmodeller.
+                    </p>
+                    <ul>
+                        <li>Prompt Engineering & Etikk</li>
+                        <li>Implementeringsstrategi</li>
+                        <li>AI-drevet beslutningstaking</li>
+                    </ul>
+                </div>
+
+                <!-- Modul 3: Marketing AI -->
+                <div class="card js-tilt">
+                    <span class="status-badge status-planned">Vår 2026</span>
+                    <h3>AI for Strategic Marketing Leadership</h3>
+                    <p><strong>15 Studiepoeng</strong> <span class="stp-badge">Master</span></p>
+                    <p style="font-size: 0.95rem; color: #cbd5e1;">
+                        Utnyttelse av AI for dypere markedsinnsikt, automatisert innholdsproduksjon og personalisert kundekommunikasjon.
+                    </p>
+                    <ul>
+                        <li>Datadrevet markedsstrategi</li>
+                        <li>Kundeanalyse med AI</li>
+                        <li>Automatisering av markedsføring</li>
+                    </ul>
+                </div>
+
+                <!-- Modul 4: Responsible AI -->
+                <div class="card js-tilt">
+                    <span class="status-badge status-planned">Høst 2026</span>
+                    <h3>Responsible AI Leadership</h3>
+                    <p><strong>15 Studiepoeng</strong> <span class="stp-badge">Master</span></p>
+                    <p style="font-size: 0.95rem; color: #cbd5e1;">
+                        Ledelse av AI med fokus på etikk, ansvarlighet, bærekraft og samfunnspåvirkning.
+                    </p>
+                    <ul>
+                        <li>Etisk AI-styring</li>
+                        <li>Bærekraftig teknologi</li>
+                        <li>Samfunnsansvar og regulering</li>
+                    </ul>
+                </div>
+
+                <!-- Modul 5: Analytics and AI for Strategic Management (OPPDATERT) -->
+                <div class="card js-tilt">
+                    <span class="status-badge status-planned">Vår 2027 (Avsluttende)</span>
+                    <h3>Analytics and AI for Strategic Management</h3>
+                    <p><strong>30 Studiepoeng</strong> <span class="stp-badge">Master</span></p>
+                    <p style="font-size: 0.95rem; color: #cbd5e1;">
+                        Lær å anvende analyse og AI i strategisk arbeid. Fokus på å bli en sofistikert bestiller og bruker av dataanalyse for verdiskaping.
+                    </p>
+                    <ul>
+                        <li>Strategisk dataanalyse</li>
+                        <li>Prediktiv modellering i ledelse</li>
+                        <li>Datadrevet forretningsutvikling</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <p style="color: var(--text-muted); font-style: italic;">
+                    Målet er en komplett grad som forener klinisk innsikt med teknologisk toppledelse. (Totalt planlagt: 110 stp)
+                </p>
+            </div>
+        </div>
+
+        <!-- VISJON / AI -->
+        <div id="visjon" class="section">
+            <span class="section-title">Fremtiden</span>
+            <h2 class="section-heading">AI i Helse & Business</h2>
+            <p class="highlight-text">
+                Jeg ser på meg selv som en gründer som har skapt noe nytt og tverrfaglig. Nå er fokuset rettet mot neste store skifte.
+            </p>
+            
+            <button class="ai-insight-btn" onclick="generateInsight()">
+                <span>✨ Generer en AI-Innsikt</span>
+            </button>
+            <div id="insight-display" class="insight-result"></div>
+
+            <div class="grid-2" style="margin-top: 30px;">
+                <div class="card js-tilt">
+                    <span class="year">Innovasjon</span>
+                    <h3>AI-Løsninger</h3>
+                    <p>Utvikler KI-baserte løsninger skreddersydd for helsepersonell og andre bransjer for å effektivisere hverdagen og bedre pasientbehandlingen.</p>
+                </div>
+                <div class="card js-tilt">
+                    <span class="year">Ledelse</span>
+                    <h3>Daglig Leder</h3>
+                    <p>Leder i dag to selskaper dedikert til teknologiutvikling og implementering av kunstig intelligens.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- REISELIV / VERDEN RUNDT (INFINITE MARQUEE) -->
+        <div id="fagomrader" class="section">
+            <span class="section-title">Faglig Horisont</span>
+            <h2 class="section-heading">Utforsker fremtidens muligheter</h2>
+            <p class="highlight-text" style="margin-bottom: 10px;">
+                En reise gjennom medisin, teknologi og ledelse.
+            </p>
+            <p class="tip-instruction">👇 Klikk på et emne for å få en unik AI-innsikt! ✨</p>
+            
+            <!-- Marquee 1: Left direction -->
+            <div class="marquee-wrapper">
+                <div class="marquee-content">
+                    <span class="tag-card">Allmennmedisin 🩺</span>
+                    <span class="tag-card">Presisjonsmedisin 🧬</span>
+                    <span class="tag-card">Telemedisin 📱</span>
+                    <span class="tag-card">Folkehelse 🌍</span>
+                    <span class="tag-card">Forebygging 🍏</span>
+                    <span class="tag-card">Psykisk Helse 🧠</span>
+                    <span class="tag-card">Akuttmedisin 🚑</span>
+                    <span class="tag-card">Rehabilitering 🤸</span>
+                    <!-- Duplicate for loop -->
+                    <span class="tag-card">Allmennmedisin 🩺</span>
+                    <span class="tag-card">Presisjonsmedisin 🧬</span>
+                    <span class="tag-card">Telemedisin 📱</span>
+                    <span class="tag-card">Folkehelse 🌍</span>
+                    <span class="tag-card">Forebygging 🍏</span>
+                    <span class="tag-card">Psykisk Helse 🧠</span>
+                    <span class="tag-card">Akuttmedisin 🚑</span>
+                    <span class="tag-card">Rehabilitering 🤸</span>
+                </div>
+            </div>
+
+            <!-- Marquee 2: Right direction -->
+            <div class="marquee-wrapper">
+                <div class="marquee-content reverse">
+                    <span class="tag-card">Kunstig Intelligens 🤖</span>
+                    <span class="tag-card">Generativ AI ✨</span>
+                    <span class="tag-card">Strategisk Ledelse ♟️</span>
+                    <span class="tag-card">Big Data 📊</span>
+                    <span class="tag-card">Innovasjon 💡</span>
+                    <span class="tag-card">Etikk i AI ⚖️</span>
+                    <span class="tag-card">Digitalisering 💻</span>
+                    <span class="tag-card">Maskinlæring ⚙️</span>
+                    <!-- Duplicate for loop -->
+                    <span class="tag-card">Kunstig Intelligens 🤖</span>
+                    <span class="tag-card">Generativ AI ✨</span>
+                    <span class="tag-card">Strategisk Ledelse ♟️</span>
+                    <span class="tag-card">Big Data 📊</span>
+                    <span class="tag-card">Innovasjon 💡</span>
+                    <span class="tag-card">Etikk i AI ⚖️</span>
+                    <span class="tag-card">Digitalisering 💻</span>
+                    <span class="tag-card">Maskinlæring ⚙️</span>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px; color: var(--primary-dark); text-align: center;">Fremtidige Fokusområder</h3>
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 15px;">
+                <span class="tag-card future">Robotics 🦾</span>
+                <span class="tag-card future">Genomics 🧬</span>
+                <span class="tag-card future">Health Tech 🏥</span>
+                <span class="tag-card future">VR i Medisin 🥽</span>
+                <span class="tag-card future">Blockchain 🔗</span>
+                <span class="tag-card future">Quantum Computing ⚛️</span>
+            </div>
+
+            <!-- RESULTATBOKS FOR FAGLIG INNSIKT (Endret ID) -->
+            <div id="fag-insight-box" class="fag-insight-box">
+                <div id="fag-content">Klikk på et emne for å se innsikten...</div>
+            </div>
+        </div>
+
+        <!-- NEW SECTION: REISEHISTORIKK -->
+        <div id="reiser-oversikt" class="section">
+            <span class="section-title">Globalt Fotavtrykk</span>
+            <h2 class="section-heading">35 land og teller</h2>
+            <p class="highlight-text" style="margin-bottom: 30px;">
+                Inspirasjon fra hele verden. Klikk på et flagg for et kjapt reisetips.
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 900px; margin: 0 auto;">
+                <span class="country-badge">🇵🇰 Pakistan</span>
+                <span class="country-badge">🇳🇴 Norge</span>
+                <span class="country-badge">🇸🇪 Sverige</span>
+                <span class="country-badge">🇩🇰 Danmark</span>
+                <span class="country-badge">🇪🇸 Spania</span>
+                <span class="country-badge">🇨🇿 Tsjekkia</span>
+                <span class="country-badge">🇭🇺 Ungarn</span>
+                <span class="country-badge">🇹🇷 Tyrkia</span>
+                <span class="country-badge">🇬🇧 England</span>
+                <span class="country-badge">🇮🇹 Italia</span>
+                <span class="country-badge">🇻🇦 Vatikanet</span>
+                <span class="country-badge">🇱🇻 Latvia</span>
+                <span class="country-badge">🇱🇹 Litauen</span>
+                <span class="country-badge">🇪🇪 Estland</span>
+                <span class="country-badge">🇵🇱 Polen</span>
+                <span class="country-badge">🇭🇷 Kroatia</span>
+                <span class="country-badge">🇧🇦 Bosnia</span>
+                <span class="country-badge">🇳🇱 Nederland</span>
+                <span class="country-badge">🇩🇪 Tyskland</span>
+                <span class="country-badge">🇨🇭 Sveits</span>
+                <span class="country-badge">🇫🇷 Frankrike</span>
+                <span class="country-badge">🇲🇨 Monaco</span>
+                <span class="country-badge">🇦🇪 UAE</span>
+                <span class="country-badge">🇶🇦 Qatar</span>
+                <span class="country-badge">🇹🇭 Thailand</span>
+                <span class="country-badge">🇲🇾 Malaysia</span>
+                <span class="country-badge">🇸🇬 Singapore</span>
+                <span class="country-badge">🇮🇩 Indonesia</span>
+                <span class="country-badge">🇭🇰 Hong Kong</span>
+                <span class="country-badge">🇮🇸 Island</span>
+                <span class="country-badge">🇮🇪 Irland</span>
+                <span class="country-badge">🇲🇦 Marokko</span>
+                <span class="country-badge">🇰🇼 Kuwait</span>
+                <span class="country-badge">🇨🇦 Canada</span>
+                <span class="country-badge">🇦🇹 Østerrike</span>
+            </div>
+
+            <h3 style="margin-top: 50px; color: var(--primary-dark); text-align: center; font-size: 1.5rem;">Drømmedestinasjoner</h3>
+             <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 800px; margin: 20px auto 0 auto; opacity: 0.7;">
+                <span class="tag-card future">USA 🇺🇸</span>
+                <span class="tag-card future">Hellas 🇬🇷</span>
+                <span class="tag-card future">Saudi-Arabia 🇸🇦</span>
+                <span class="tag-card future">Australia 🇦🇺</span>
+                <span class="tag-card future">Brasil 🇧🇷</span>
+                <span class="tag-card future">Sør-Afrika 🇿🇦</span>
+                <span class="tag-card future">Kina 🇨🇳</span>
+                <span class="tag-card future">Japan 🇯🇵</span>
+                <span class="tag-card future">New Zealand 🇳🇿</span>
+                <span class="tag-card future">Etiopia 🇪🇹</span>
+                <span class="tag-card future">Egypt 🇪🇬</span>
+                <span class="tag-card future">Filippinene 🇵🇭</span>
+                <span class="tag-card future">Argentina 🇦🇷</span>
+                <span class="tag-card future">Mexico 🇲🇽</span>
+                <span class="tag-card future">Cuba 🇨🇺</span>
+            </div>
+
+            <!-- RESULTATBOKS FOR REISETIPS (Flyttet hit) -->
+            <div id="travel-tip-box" class="travel-tip-box">
+                <div id="tip-content">Klikk på et flagg for å se reisetipset...</div>
+            </div>
+        </div>
+
+        <!-- SPRÅK & KOMPETANSE -->
+        <div id="sprak" class="section">
+            <span class="section-title">Internasjonal Profil</span>
+            <h2 class="section-heading">Språk & Kommunikasjon</h2>
+            <div class="grid-3">
+                <div class="card card-sm js-tilt">
+                    <span class="year">Norsk</span>
+                    <div class="lang-level">Muntlig: Flytende</div>
+                    <div class="lang-level">Skriftlig: Flytende</div>
+                </div>
+                <div class="card card-sm js-tilt">
+                    <span class="year">Urdu</span>
+                    <div class="lang-level">Muntlig: Morsmål</div>
+                    <div class="lang-level">Skriftlig: Morsmål</div>
+                </div>
+                <div class="card card-sm js-tilt">
+                    <span class="year">Engelsk</span>
+                    <div class="lang-level">Muntlig: Gode</div>
+                    <div class="lang-level">Skriftlig: Flytende</div>
+                </div>
+                <div class="card card-sm js-tilt">
+                    <span class="year">Punjabi</span>
+                    <div class="lang-level">Muntlig: Flytende</div>
+                    <div class="lang-level">Skriftlig: Flytende</div>
+                </div>
+                <div class="card card-sm js-tilt">
+                    <span class="year">Hindi</span>
+                    <div class="lang-level">Muntlig: Flytende</div>
+                    <div class="lang-level">Skriftlig: -</div>
+                </div>
+                <div class="card card-sm js-tilt">
+                    <span class="year">Dansk</span>
+                    <div class="lang-level">Muntlig: Gode</div>
+                    <div class="lang-level">Skriftlig: Gode</div>
+                </div>
+                <div class="card card-sm js-tilt">
+                    <span class="year">Tysk</span>
+                    <div class="lang-level">Muntlig: OK</div>
+                    <div class="lang-level">Skriftlig: OK</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="kontakt" class="section" style="text-align: center; margin-bottom: 80px;">
+            <span class="section-title">Kontakt</span>
+            <h2 class="section-heading">La oss skape noe sammen</h2>
+            <p style="color: #64748b; margin-bottom: 40px; font-size: 1.1rem;">
+                Ta gjerne kontakt for en prat om medisin, teknologi eller samarbeid.
+            </p>
+            
+            <div style="display: flex; flex-direction: column; gap: 20px; align-items: center; margin-bottom: 40px;">
+                <a href="mailto:nadeemasjid@gmail.com" style="color: var(--text-main); text-decoration: none; font-size: 1.1rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-main)'">
+                    ✉️ nadeemasjid@gmail.com
+                </a>
+                <a href="tel:+4745000880" style="color: var(--text-main); text-decoration: none; font-size: 1.1rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-main)'">
+                    📱 +47 450 00 880
+                </a>
+                <a href="https://www.linkedin.com/in/nadeem-asjid-06688499/" target="_blank" style="color: #0077b5; text-decoration: none; font-size: 1.1rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <span>🔗</span> Besøk min LinkedIn Profil
+                </a>
+            </div>
+
+            <a href="mailto:nadeemasjid@gmail.com" class="btn">Send E-post</a>
+        </div>
+
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <div class="chat-widget-btn" onclick="toggleChat()">
+        <span class="chat-icon">💬</span>
+    </div>
+
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>Spør Dr. Asjids AI</span>
+            <span class="chat-close" onclick="toggleChat()">✕</span>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot">
+                Hei! 👋 Jeg er Dr. Asjids personlige AI-assistent. Jeg har lest hele portfolioen hans og kan svare på spørsmål om hans erfaring, utdanning, reiser eller visjon for fremtidens helsevesen. Hva lurer du på?
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Spør om erfaring, utdanning..." onkeypress="handleEnter(event)">
+            <button class="chat-send" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = "AIzaSyDUIhh5cTOzoQPb3uSb2SHvJ-At9yLxi_o"; 
+
+        // --- CONTEXT DATA FOR AI (HELE SIDENS INNHOLD) ---
+        const pageContent = `
+            HER ER INFORMASJONEN DU SKAL SVARE BASERT PÅ:
+            
+            NAVN: Dr. Nadeem Asjid.
+            
+            BAKGRUNN:
+            - Født 1985 i en landsby i Pakistan.
+            - Flyttet til Norge i 1996 som 11-åring.
+            - Stolt trebarnsfar.
+            - Har besøkt 35 land.
+            - Engasjert i internasjonal politikk og teknologi.
+
+            ROLLE:
+            - Fastlege, Leder, Gründer, AI-Optimist.
+            - Drivkraft i skjæringspunktet mellom klinisk medisin, forretningsutvikling og AI.
+
+            NÅVÆRENDE JOBB (2016 - NÅ):
+            - MediCo Legesenter (Ski): Daglig leder, eier (50%) og fastlege for 1500 pasienter. Bygget opp klinikken til Nordre Follos største.
+            - Strategisk Ledelse (2024): Ledet fusjon av MediCo og Løkkegården Legekontor.
+            - Legevakt: Nordre Follo (siden 2016) og Indre Østfold (siden 2014, >200 vakter).
+            - ALIS-veileder for leger i spesialisering.
+            - Leder to selskaper dedikert til teknologiutvikling og AI.
+
+            UTDANNING:
+            - Cand.med (Lege) fra Københavns Universitet (2011).
+            - Spesialist i allmennmedisin (Ferdig 2018).
+            - BI Executive MBA (2022-Pågående): 
+                1. Helseledelse (30 stp - ferdig).
+                2. Lederkurs for allmennleger (5 stp - ferdig 2022).
+                3. Generativ AI for Business (15 stp - nå).
+                4. AI for Strategic Marketing Leadership (15 stp - Planlagt Vår 2026).
+                5. Responsible AI Leadership (15 stp - Planlagt Høst 2026).
+                6. Analytics and AI for Strategic Management (30 stp - Planlagt Vår 2027).
+            - Mål om full Executive Master of Management (krav 90 stp, planlegger 110 stp).
+            - Lektor ved UiO (2017-2022), underviste medisinstudenter.
+
+            TIDLIGERE ERFARING (2010-2018):
+            - DPS Nedre Romerike (Lege i spesialisering, Akutteamet).
+            - Sørlandet Sykehus (Medisinsk avd).
+            - Ullevål Universitetssykehus (Turnus).
+            - Ahus/Aker (Akuttpsykiatrisk).
+            - Centrum Fastlegegruppe, Smartlipoklinikken, Villaveien Legesenter, Arendal Legevakt.
+
+            SPRÅK:
+            - Norsk (Flytende), Urdu (Morsmål), Engelsk (Gode), Punjabi (Flytende), Hindi (Flytende muntlig), Dansk (Gode), Tysk (OK).
+
+            REISER (35 Land):
+            - Besøkt: Pakistan, Norge, Sverige, Danmark, Spania, Tsjekkia, Ungarn, Tyrkia, England, Italia, Vatikanet, Latvia, Litauen, Estland, Polen, Kroatia, Bosnia, Nederland, Tyskland, Sveits, Frankrike, Monaco, UAE, Qatar, Thailand, Malaysia, Singapore, Indonesia, Hong Kong, Island, Irland, Marrokko, Kuwait, Canada, Østerrike.
+            - Ønskeliste: USA, Hellas, Saudi-Arabia, Australia, Brasil, Sør-Afrika, Kina, Japan, New Zealand, Etiopia, Egypt, Filippinene, Argentina, Mexico, Cuba.
+
+            VISJON:
+            - "Fremtidens Helsevesen"
+            - Utvikle AI-løsninger for helsepersonell for å effektivisere hverdagen og bedre pasientbehandlingen.
+            - Ser på seg selv som en gründer som har skapt noe nytt og tverrfaglig.
+
+            KONTAKTINFO:
+            - E-post: nadeemasjid@gmail.com
+            - Tlf: +47 450 00 880
+        `;
+
+        // --- 3D TILT EFFECT LOGIC (Simplified Vanilla Tilt) ---
+        const tiltCards = document.querySelectorAll('.js-tilt');
+        
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -5; // Max 5 deg tilt
+                const rotateY = ((x - centerX) / centerX) * 5;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1)`;
+            });
+        });
+
+        // --- MOBILE MENU FUNCTION ---
+        function toggleMobileMenu() {
+            const nav = document.getElementById('nav-links');
+            const burger = document.getElementById('hamburger');
+            
+            // Sjekk om vi er på mobil (ellers gjør ingenting)
+            if (window.innerWidth <= 768) {
+                nav.classList.toggle('active');
+                burger.classList.toggle('active');
+            }
+        }
+
+        // --- CHAT FUNCTIONS ---
+        function toggleChat() {
+            const chatWindow = document.getElementById('chat-window');
+            chatWindow.classList.toggle('open');
+            if (chatWindow.classList.contains('open')) {
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        async function sendMessage() {
+            const inputField = document.getElementById('chat-input');
+            const message = inputField.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            inputField.value = '';
+
+            const loadingId = addMessage("Tenker...", 'bot', true);
+
+            try {
+                // Sjekker om API-nøkkel finnes i koden ELLER er tilgjengelig globalt i miljøet
+                if (!apiKey && typeof window.apiKey === 'undefined') {
+                    // I dette miljøet injiseres ofte nøkkelen, men vi sjekker for sikkerhets skyld.
+                    // Hvis koden kjører her, antar vi at systemet håndterer auth hvis apiKey er tom streng.
+                }
+                
+                const response = await callGeminiChat(message);
+                document.getElementById(loadingId).remove();
+                addMessage(response, 'bot');
+            } catch (error) {
+                console.error(error);
+                document.getElementById(loadingId).remove();
+                addMessage("Beklager, jeg mistet forbindelsen til AI-kjernen.", 'bot');
+            }
+        }
+
+        function addMessage(text, sender, isLoading = false) {
+            const chatMessages = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+            msgDiv.innerHTML = text.replace(/\n/g, '<br>'); // Enkel formatering
+            
+            if (isLoading) msgDiv.id = 'loading-msg-' + Date.now();
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return msgDiv.id;
+        }
+
+        // --- GEMINI API FOR CHAT (MED KONTEKST) ---
+        async function callGeminiChat(userMessage) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            // Her gir vi AI-en "instruksjonsboken" (pageContent)
+            const systemPrompt = `Du er Dr. Asjids AI-assistent på hans portfolio-nettside. Din jobb er å svare på besøkendes spørsmål basert KUN på informasjonen nedenfor. Vær høflig, profesjonell, kortfattet og litt entusiastisk på vegne av Dr. Asjid. Svar med ren, flytende tekst uten å bruke stjerner (**) for fet skrift eller punktlister. Svar på norsk.\n\n${pageContent}`;
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: userMessage }]
+                }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) throw new Error("API Call failed");
+            const data = await response.json();
+            return data.candidates[0].content.parts[0].text;
+        }
+
+        // --- TRAVEL TIP LOGIC ---
+        function setupTravelTips() {
+            const tags = document.querySelectorAll('.tag-card, .country-badge');
+            tags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    const topic = tag.textContent;
+                    if (tag.classList.contains('country-badge') || tag.classList.contains('future')) {
+                        fetchTravelTip(topic); // Kaller den nye funksjonen for land
+                    } else {
+                        fetchTopicInfo(topic); // Kaller eksisterende funksjon for fag
+                    }
+                });
+            });
+        }
+
+        async function fetchTravelTip(country) {
+             const tipBox = document.getElementById('travel-tip-box');
+            const tipContent = document.getElementById('tip-content');
+            
+            tipBox.style.display = 'block';
+            tipContent.innerHTML = "🤔 Henter et smart reisetips for " + country + "...";
+
+            const prompt = `Gi meg et unikt, kulturelt eller medisinsk (helserelatert) reisetips for ${country}. Skriv det som en sammenhengende, flytende setning uten å bruke stjerner (**), fet skrift eller punktlister. Vær kort og konsist. På norsk.`;
+            
+            try {
+                const response = await callGeminiSimple(prompt);
+                const formattedResponse = `<strong>${country}:</strong> ${response}`;
+                typeWriterText(formattedResponse, tipContent);
+            } catch (error) {
+                tipContent.innerHTML = "Beklager, kunne ikke hente tipset akkurat nå.";
+            }
+        }
+
+
+        async function fetchTopicInfo(topic) {
+            // OPPDATERT: Bruker nå den nye ID-en for fag-boksen
+            const tipBox = document.getElementById('fag-insight-box');
+            const tipContent = document.getElementById('fag-content');
+            
+            tipBox.style.display = 'block';
+            tipContent.innerHTML = "🤔 Henter en smart innsikt om " + topic + "...";
+
+            const prompt = `Gi meg en kort, interessant fakta eller innsikt om emnet "${topic}". Relater det gjerne til fremtidens helsevesen eller teknologi. Skriv det som en sammenhengende, flytende setning uten å bruke stjerner (**), fet skrift eller punktlister. Vær kort og konsist. På norsk.`;
+            
+            try {
+                const response = await callGeminiSimple(prompt);
+                const formattedResponse = `<strong>${topic}:</strong> ${response}`;
+                typeWriterText(formattedResponse, tipContent);
+            } catch (error) {
+                tipContent.innerHTML = "Beklager, kunne ikke hente tipset akkurat nå.";
+            }
+        }
+
+        // --- INSIGHT GENERATOR ---
+        async function generateInsight() {
+            const display = document.getElementById('insight-display');
+            display.style.display = 'block';
+            
+            display.innerHTML = "Genererer en visjon for fremtiden... ✨";
+            const prompt = "Generer en kort, inspirerende setning (maks 30 ord) om hvordan AI vil revolusjonere helsevesenet i fremtiden. Skriv det som ren tekst uten stjerner eller formatering. På norsk.";
+            
+            try {
+                const response = await callGeminiSimple(prompt);
+                typeWriterText(response, display);
+            } catch (error) {
+                display.innerHTML = "Kunne ikke hente innsikt akkurat nå.";
+            }
+        }
+
+        function typeWriterText(text, element) {
+            element.innerHTML = "";
+            let i = 0;
+            const speed = 20; 
+            
+            if(text.includes('<')) {
+                element.innerHTML = text;
+                return;
+            }
+
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        async function callGeminiSimple(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await response.json();
+            return data.candidates[0].content.parts[0].text;
+        }
+
+
+        // --- TYPEWRITER EFFECT (HEADER) ---
+        // Oppdatert liste med roller basert på forespørsel
+        const roles = ["Gründer.", "Lege.", "Leder.", "AI visjonær"];
+        const roleElement = document.getElementById('role-text');
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 100;
+
+        function typeWriter() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                roleElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 50; 
+            } else {
+                roleElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 100; 
+            }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                isDeleting = true;
+                typeSpeed = 2000; 
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typeSpeed = 500; 
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        // Start everything
+        document.addEventListener('DOMContentLoaded', () => {
+            typeWriter();
+            setupTravelTips();
+        });
+
+        // --- SCROLL ANIMATION OBSERVER ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- MEDICAL ICONS BACKGROUND ---
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        let mouse = { x: null, y: null };
+
+        // Konfigurasjon
+        const config = {
+            count: 35,              // Antall ikoner
+            speed: 0.25,            // Fart (Endret fra 0.5 til 0.25 for halv fart)
+            sizeBase: 30,           // Basis størrelse på ikonene
+        };
+
+        // Liste over medisinske symboler som skal flyte rundt
+        const medicalIcons = [
+            "🩺", // Stetoskop
+            "💊", // Medisinpille
+            "⚕️", // Helsekors / Medisin-symbol
+            "🫀"  // Anatomisk hjerte
+        ];
+
+        class MedicalFloater {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * config.speed;
+                this.vy = (Math.random() - 0.5) * config.speed;
+                this.size = Math.random() * 15 + 20; // Størrelse mellom 20 og 35
+                this.icon = medicalIcons[Math.floor(Math.random() * medicalIcons.length)];
+                this.rotation = (Math.random() - 0.5) * 0.5; // Start-rotasjon
+                this.rotationSpeed = (Math.random() - 0.5) * 0.02; // Hvor fort den snurrer
+                this.opacity = Math.random() * 0.3 + 0.1; // Synlighet (0.1 til 0.4)
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+
+                // Snu ved kantene (Bounce effect)
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                // Interaktivitet med mus (Skyv partikler litt unna)
+                if (mouse.x != null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx*dx + dy*dy);
+                    if (distance < 150) {
+                        const forceDirectionX = dx / distance;
+                        const forceDirectionY = dy / distance;
+                        const force = (150 - distance) / 1500;
+                        this.vx -= forceDirectionX * force;
+                        this.vy -= forceDirectionY * force;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px Arial`; // Bruker standard font for emojis
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(this.icon, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            
+            // Juster antall basert på skjermbredde
+            const count = Math.floor((width * height) / 25000); 
+            
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(new MedicalFloater());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX; 
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        // Start animasjon
+        init();
+        animate();
+
+    </script>
+</body>
+</html>
